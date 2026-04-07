@@ -17,7 +17,7 @@ public class Main {
 //        Input the third number: 29
 //        Expected Output:
 //        The smallest value is 25.0
-        System.out.println(findSmallest(3,4,1));
+        System.out.println(findSmallest(2,4,1));
 
 //        2 - Write a Java method that check if the entered number is negative or
 //        positive or zero.
@@ -33,57 +33,54 @@ public class Main {
 //        Input a password (You are agreeing to the above Terms and Conditions.):
 //        abcd1234
 //        Password is valid: abcd1234
-        System.out.println(passwordCheck("a7bdff64"));
+//        System.out.println(passwordCheck("adbdffd4"));
 
-}
-public static int findSmallest(int n1,int n2,int n3){
-    int smallest=n1;
-    if (n2<smallest)
-        smallest=n2;
-    else if(n3<smallest)
-        smallest=n3;
-    return smallest;
-}
-public static String positiveOrNegative(int n1){
-    if(n1==0)
-        return "Zero";
-    else if (n1>0)
-        return "Positive";
-    else return "Negative";
-}
+    }
+    public static int findSmallest(int n1,int n2,int n3){
+        int smallest=n1;
+        if (n2<smallest)
+            smallest=n2;
+        if(n3<smallest)
+            smallest=n3;
+        return smallest;
+    }
+    public static String positiveOrNegative(int n1){
+        if(n1==0)
+            return "Zero";
+        else if (n1>0)
+            return "Positive";
+        else return "Negative";
+    }
 
-public static Boolean passwordCheck(String password){
+    public static Boolean passwordCheck(String password){
 //    A password must have at least eight characters.
-    boolean valid=true;
-    if (password.length()<8){
-        System.out.println("week password, its should be 8 or more charecter");
-        valid= false;
+        boolean valid=true;
+        if (password.length()<8){
+            System.out.println("week password, its should be 8 or more charecter");
+            valid= false;
         }
-    int countLetters=0;
-    int countNumber=0;
-    for (int i = 0; i < password.length(); i++) {
-        if(Character.isLetter(password.charAt(i)))
-            countLetters++;
-        else if(Character.isDigit(password.charAt(i)))
-            countNumber++;
-        else if (!Character.isLetterOrDigit(password.charAt(i))||password.charAt(i)==' ') {
-            System.out.println("your password not valid it is conatin symbol or whitespaces");
-            valid = false;
-            return valid;
+        int countLetters=0;
+        int countNumber=0;
+        for (int i = 0; i < password.length(); i++) {
+            if(Character.isLetter(password.charAt(i)))
+                countLetters++;
+            if(Character.isDigit(password.charAt(i)))
+                countNumber++;
+            if (!Character.isLetterOrDigit(password.charAt(i))||password.charAt(i)==' ') {
+                System.out.println("your password not valid it is conatin symbol or whitespaces");
+                valid = false;
+                return valid;
+            }
         }
+        if (countLetters<1) {
+            System.out.println("your password should have letters");
+            valid= false;
+        }
+        if(countNumber<2){
+            System.out.println("Your password should contain two digits ");
+            valid= false;
+        }
+        return valid;
     }
-    if (countLetters<1) {
-        System.out.println("your password should have letters");
-        valid= false;
-    }
-    if(countNumber<2){
-        System.out.println("Your password should contain two digits ");
-        valid= false;
-    }
-     return valid;
+
 }
-
-}
-
-
-
